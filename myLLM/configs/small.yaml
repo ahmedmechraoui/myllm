@@ -1,0 +1,40 @@
+# small.yaml — ~50M parameter model.
+# Good for tiny shakespeare experiments on a single GPU.
+
+model:
+  vocab_size: 1000
+  block_size: 256
+  n_layer: 6
+  n_head: 6
+  n_embd: 384
+  n_inner: 1536
+  dropout: 0.1
+  tie_embeddings: true
+  norm: rmsnorm
+  rotary_base: 10000.0
+  rotary_pct: 1.0
+
+train:
+  dataset: shakespeare
+  data_dir: ./data
+  batch_size: 24
+  grad_accum_steps: 2
+  max_iters: 10000
+  warmup_iters: 500
+  lr: 1.0e-3
+  min_lr: 1.0e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 500
+  eval_iters: 100
+  log_interval: 50
+  save_interval: 2000
+  checkpoint_dir: ./checkpoints/small
+  dtype: bfloat16
+  amp: true
+  seed: 1337
+
+device: auto
+out_dir: ./checkpoints/small

@@ -1,0 +1,41 @@
+# tiny.yaml — ~10M parameter model (dev/debug, CPU-friendly).
+# Used for smoke-testing the training loop end-to-end in seconds.
+# Real param count depends on vocab_size and block_size.
+
+model:
+  vocab_size: 256           # byte-level fallback vocab; overridden if tokenizer present
+  block_size: 128           # context window
+  n_layer: 4
+  n_head: 4
+  n_embd: 128
+  n_inner: 512              # SwiGLU inner dim (typically ~4*n_embd, or 2/3*4*n_embd)
+  dropout: 0.0
+  tie_embeddings: true      # share input/output embedding weights
+  norm: rmsnorm             # rmsnorm | layernorm
+  rotary_base: 10000.0
+  rotary_pct: 1.0
+
+train:
+  dataset: shakespeare
+  data_dir: ./data
+  batch_size: 12
+  grad_accum_steps: 1
+  max_iters: 2000
+  warmup_iters: 100
+  lr: 3.0e-3
+  min_lr: 1.0e-4
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 200
+  eval_iters: 50
+  log_interval: 20
+  save_interval: 500
+  checkpoint_dir: ./checkpoints/tiny
+  dtype: float32            # float32 | bfloat16 | float16
+  amp: true
+  seed: 1337
+
+device: auto                # auto | cuda | mps | cpu
+out_dir: ./checkpoints/tiny

@@ -14,24 +14,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Z.ai Code Scaffold - AI-Powered Development",
-  description: "Modern Next.js scaffold optimized for AI-powered development with Z.ai. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  title: "myLLM Lab — Build Your Own LLM From Scratch",
+  description:
+    "A complete, production-quality small LLM ecosystem: decoder-only Transformer, byte-level BPE, training pipeline, inference engine, LoRA fine-tuning, RAG, memory, and tool calling. Train it on your own hardware.",
+  keywords: ["LLM", "GPT", "Transformer", "PyTorch", "BPE", "RoPE", "LoRA", "RAG", "from scratch", "open source"],
+  authors: [{ name: "myLLM" }],
   icons: {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
   },
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "myLLM Lab — Build Your Own LLM From Scratch",
+    description: "Decoder-only Transformer + BPE + training + inference + LoRA + RAG + tools.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
+    title: "myLLM Lab",
+    description: "Build your own small LLM from scratch — full ecosystem.",
   },
 };
 
@@ -41,9 +40,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground scrollbar-thin`}
       >
         {children}
         <Toaster />

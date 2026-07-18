@@ -1,0 +1,42 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Project artifacts
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+tokenizer/vocab.json
+logs/
+wandb/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Generated plots / figures
+*.png
+!docs/**/*.png

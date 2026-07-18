@@ -1,0 +1,40 @@
+# medium.yaml — ~150M parameter model.
+# Trains a usable toy LM; can overfit tiny shakespeare quickly.
+
+model:
+  vocab_size: 4000
+  block_size: 512
+  n_layer: 12
+  n_head: 12
+  n_embd: 768
+  n_inner: 2048
+  dropout: 0.1
+  tie_embeddings: false
+  norm: rmsnorm
+  rotary_base: 10000.0
+  rotary_pct: 1.0
+
+train:
+  dataset: shakespeare
+  data_dir: ./data
+  batch_size: 16
+  grad_accum_steps: 4
+  max_iters: 50000
+  warmup_iters: 1000
+  lr: 6.0e-4
+  min_lr: 6.0e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 1000
+  eval_iters: 200
+  log_interval: 100
+  save_interval: 5000
+  checkpoint_dir: ./checkpoints/medium
+  dtype: bfloat16
+  amp: true
+  seed: 1337
+
+device: auto
+out_dir: ./checkpoints/medium

@@ -1,0 +1,40 @@
+# base.yaml — ~300M parameter model.
+# This is the scalable target config; requires a real GPU to train meaningfully.
+
+model:
+  vocab_size: 8000
+  block_size: 1024
+  n_layer: 16
+  n_head: 16
+  n_embd: 1024
+  n_inner: 2730            # ~2/3 * 4 * n_embd, rounded for SwiGLU efficiency
+  dropout: 0.0
+  tie_embeddings: false
+  norm: rmsnorm
+  rotary_base: 10000.0
+  rotary_pct: 1.0
+
+train:
+  dataset: shakespeare
+  data_dir: ./data
+  batch_size: 8
+  grad_accum_steps: 8
+  max_iters: 100000
+  warmup_iters: 2000
+  lr: 3.0e-4
+  min_lr: 3.0e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 2000
+  eval_iters: 500
+  log_interval: 200
+  save_interval: 10000
+  checkpoint_dir: ./checkpoints/base
+  dtype: bfloat16
+  amp: true
+  seed: 1337
+
+device: auto
+out_dir: ./checkpoints/base
