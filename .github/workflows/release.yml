@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+
+      - name: Build release notes from CHANGELOG
+        id: notes
+        run: |
+          # Extract the section for this version from CHANGELOG.md
+          VERSION="${GITHUB_REF#refs/tags/v}"
+          python - <<'PY'
+          import re, sys, os
+          version = os.environ["VERSION"]
+          with open("CHANGELOG.md") as f:
+              text = f.read()
+          # match a heading like ## [1.0.0] — date  or  ## [1.0.0]
+          pat = re.compile(rf"##\s*\[{re.escape(version)}\].*?(?=\n##\s*\[|\Z)", re.S)
+          m = pat.search(text)
+          body = m.group(0) if m else f"Release {version}. See CHANGELOG.md."
+          # write to GITHUB_ENV via file
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("RELEASE_NOTES<<__EOF__\n")
+              f.write(body.strip() + "\n")
+              f.write("__EOF__\n")
+          PY
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.version.outputs.VERSION }}
+          body: ${{ env.RELEASE_NOTES }}
+          draft: false
+          prerelease: false
+          files: |
+            LICENSE
+            README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

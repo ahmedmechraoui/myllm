@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Cpu, Github, Terminal } from "lucide-react";
+import { Github, MessageSquare, Terminal } from "lucide-react";
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "architecture", label: "Architecture" },
   { id: "configs", label: "Configs" },
   { id: "tokenizer", label: "Tokenizer" },
-  { id: "playground", label: "Playground" },
   { id: "training", label: "Training" },
   { id: "code", label: "Code" },
   { id: "ecosystem", label: "Ecosystem" },
@@ -56,19 +55,22 @@ export function SiteHeader() {
           className="group flex items-center gap-2.5"
           aria-label="myLLM home"
         >
-          <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-primary/30 to-accent/30 ring-1 ring-primary/40">
-            <Cpu className="h-4.5 w-4.5 text-primary" />
-            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-primary animate-pulse-glow" />
+          <span className="relative h-9 w-9 overflow-hidden rounded-lg ring-1 ring-primary/40">
+            <img
+              src="/brand/logo.png"
+              alt="myLLM logo"
+              className="h-full w-full object-cover"
+            />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-mono text-sm font-bold tracking-tight">
               myLLM<span className="text-primary">.lab</span>
             </span>
-            <span className="text-[10px] text-muted-foreground">from-scratch LLM</span>
+            <span className="text-[10px] text-muted-foreground">by Ahmed Mechraoui</span>
           </span>
         </button>
 
-        <nav className="ml-2 hidden items-center gap-0.5 md:flex" aria-label="Sections">
+        <nav className="ml-2 hidden items-center gap-0.5 lg:flex" aria-label="Sections">
           {SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -90,6 +92,13 @@ export function SiteHeader() {
             runtime ready
           </span>
           <a
+            href="/chat"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-2.5 text-xs font-semibold text-primary-foreground transition-all hover:glow-cyan"
+          >
+            <MessageSquare className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Chat</span>
+          </a>
+          <a
             href="#code"
             onClick={(e) => {
               e.preventDefault();
@@ -98,10 +107,10 @@ export function SiteHeader() {
             className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-secondary/40 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
           >
             <Terminal className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Browse code</span>
+            <span className="hidden sm:inline">Code</span>
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/ahmedmechraoui/myLLM"
             target="_blank"
             rel="noreferrer"
             className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-secondary/40 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
@@ -113,7 +122,7 @@ export function SiteHeader() {
       </div>
 
       {/* mobile section scroller */}
-      <div className="flex max-w-full gap-1 overflow-x-auto px-4 pb-2 md:hidden scrollbar-thin">
+      <div className="flex max-w-full gap-1 overflow-x-auto px-4 pb-2 md:hidden scrollbar-thin lg:hidden">
         {SECTIONS.map((s) => (
           <button
             key={s.id}

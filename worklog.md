@@ -135,3 +135,46 @@ Stage Summary:
 - Live LLM-powered chatbot in the Playground with streaming + sampling + memory/RAG toggles.
 - Lint clean, dev server healthy (GET / 200), agent-browser verified, mobile responsive, sticky footer.
 - Next phase ideas: wire /api/training to actually invoke scripts/train.py via subprocess; add a real "train now" button; persist chat memory to sqlite via a mini-service; add a tokenizer playground (encode/decode live).
+
+---
+Task ID: 3
+Agent: main (Z.ai Code orchestrator) — webDevReview round
+Task: QA pass + new features (live tokenizer playground) + rebrand to Ahmed Mechraoui + custom logo + GitHub release files + move chat to /chat route
+
+Work Log:
+- QA round with agent-browser: confirmed all 8 sections render, 0 runtime/console errors, architecture component click works, config switch works, code browser loads real Python source (rope.py, attention.py), playground chat streams a real LLM answer about SwiGLU. VLM rated design 7/10 with specific polish suggestions.
+- NEW FEATURE: Live Tokenizer Playground section (src/components/llm/tokenizer-section.tsx) — runs the REAL byte-level BPE from myllm/tokenizer/bpe.py via a new Python mini-service.
+  - Built mini-services/tokenizer-service/index.py: zero-dep Python stdlib HTTP server on port 3500. Endpoints: /health, /vocab, /specials, /encode, /decode, /train. Holds an in-memory tokenizer (tiny by default, or trained vocab from data/vocab.json).
+  - Built src/app/api/tokenizer/route.ts: Next.js proxy that forwards to the gateway with XTransformPort=3500 (initially tried localhost:3000 which collided with Next's router — fixed to use gateway port 81).
+  - Fixed two bugs in the service: (a) special_token_list was a function not a list → use SPECIAL_TOKENS dict; (b) tok.merges is a list of pairs not a dict → adjusted sample_merges serialization; (c) BPE train() expects an iterable of documents → service now splits input on newlines so merges actually happen (verified: "The quick brown fox" → 4 tokens after training on a 6-line corpus).
+  - Tokenizer UI: input textarea + sample texts, colored token chips (8-color palette) with id + piece (rendering Ġ→␣, ↵, →), id sequence display, stats (tokens/chars-per-tok/bytes), vocab info panel with special tokens + sample, and a collapsible "Train your own BPE" panel with corpus textarea + vocab-size slider that trains a fresh tokenizer and re-encodes live.
+  - Added supervise.sh wrapper that auto-restarts the service if it dies.
+- REBRAND to Ahmed Mechraoui:
+  - package.json: name→myllm-lab, version→1.0.0, added author/license/homepage/repository fields + "tokenizer" script.
+  - layout.tsx metadata: authors/creator/publisher = Ahmed Mechraoui, added metadataBase, custom logo icons (favicon-32/16, apple-touch-icon, icon-512), site.webmanifest.
+  - site-header.tsx: replaced Cpu icon with custom logo image, subtitle "by Ahmed Mechraoui", added prominent "Chat" button linking to /chat, GitHub link → ahmedmechraoui/myLLM.
+  - site-footer.tsx: logo image, "by Ahmed Mechraoui" with link, copyright line © 2025 Ahmed Mechraoui + MIT license link, GitHub + author social links.
+  - myLLM/setup.py: author→Ahmed Mechraoui, version→1.0.0, url→github repo.
+- CUSTOM LOGO: generated via z-ai image CLI — "stylized neural network node formed by three glowing concentric hexagons interconnected with thin lines, cyan to violet gradient, dark navy bg". Saved to public/brand/logo.png (converted JPEG→real PNG via sharp, 1024×1024). Generated favicon-32/16.png, apple-touch-icon.png (180), icon-512.png via sharp. Created public/site.webmanifest.
+- MOVE CHAT TO /chat: removed PlaygroundSection from landing page (src/app/page.tsx now has 8 sections: overview, architecture, configs, tokenizer, training, code, ecosystem, roadmap — NO playground). Created src/app/chat/page.tsx as a dedicated full-page route. Added "back to overview" link + "Open the chat" hero CTA + header "Chat" button. Verified navigation /→/chat works, chat streams correctly on /chat.
+- GITHUB RELEASE FILES:
+  - LICENSE (MIT, © 2025 Ahmed Mechraoui)
+  - CONTRIBUTING.md (setup, code style, commit conventions, PR process)
+  - CODE_OF_CONDUCT.md (Contributor Covenant 2.1)
+  - CHANGELOG.md (Keep a Changelog format, v1.0.0 entry documenting everything)
+  - .github/ISSUE_TEMPLATE/bug_report.md + feature_request.md
+  - .github/PULL_REQUEST_TEMPLATE.md
+  - .github/workflows/ci.yml (web lint + python py_compile on 3.10/3.11/3.12 + torch-free import check)
+  - .github/workflows/release.yml (auto-creates GitHub release from v* tags, builds notes from CHANGELOG)
+  - .github/FUNDING.yml
+  - Top-level README.md (badges, full project overview, quickstart, architecture, hardware table, structure, roadmap, license) — links to myLLM/README.md for Python docs.
+- CLEANUP: removed all __pycache__ dirs in myLLM/, removed stray /tmp screenshots, removed unused eslint-disable directives.
+- Verification: bun run lint clean (0 errors 0 warnings). agent-browser: / renders 8 sections, /chat renders chat + back link, both 0 errors. Logo loads (1024px). Chat on /chat streams a correct LoRA answer. VLM confirmed clean layout + custom logo visible + Chat button present. Author "Ahmed Mechraoui" present in header + footer DOM.
+
+Stage Summary:
+- Project is now fully rebranded to Ahmed Mechraoui with a custom AI-generated logo, MIT license, and a complete set of GitHub release/community files.
+- The chat playground is now a dedicated /chat route (linked from header + hero CTA), keeping the landing page focused on documentation.
+- NEW major feature: a live Tokenizer Playground that runs the real BPE tokenizer from the Python project over HTTP — encode text into colored token chips, train a fresh vocab on a custom corpus, watch compression change. Backed by a supervised Python mini-service on port 3500.
+- 8 sections on / (overview, architecture, configs, tokenizer, training, code, ecosystem, roadmap) + dedicated /chat. 9 nav items total.
+- Lint clean, dev server healthy, agent-browser verified both routes, VLM confirmed visual quality.
+- Next phase ideas: persist chat memory to sqlite via a mini-service; add an attention heatmap visualization; wire /api/training to actually invoke scripts/train.py; add a model "playground" with real generation from a tiny checkpoint; add social preview OG image.

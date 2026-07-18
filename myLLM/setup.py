@@ -27,11 +27,14 @@ def _read(name: str) -> str:
 
 setup(
     name="myllm",
-    version="0.1.0",
+    version="1.0.0",
     description="A small, educational, from-scratch decoder-only LLM ecosystem in Python.",
     long_description=_read("README.md"),
     long_description_content_type="text/markdown",
-    author="myLLM contributors",
+    author="Ahmed Mechraoui",
+    author_email="ahmed.mechraoui@example.com",
+    maintainer="Ahmed Mechraoui",
+    url="https://github.com/ahmedmechraoui/myLLM",
     license="MIT",
     python_requires=">=3.10",
     packages=find_packages(include=["myllm", "myllm.*"]),

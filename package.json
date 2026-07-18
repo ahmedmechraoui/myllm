@@ -1,12 +1,21 @@
 {
-  "name": "nextjs_tailwind_shadcn_ts",
-  "version": "0.2.0",
+  "name": "myllm-lab",
+  "version": "1.0.0",
   "private": true,
+  "description": "myLLM Lab — build your own small LLM from scratch. A complete open-source ecosystem: decoder-only Transformer, BPE tokenizer, training, inference, LoRA, RAG, memory, tools.",
+  "author": "Ahmed Mechraoui",
+  "license": "MIT",
+  "homepage": "https://github.com/ahmedmechraoui/myLLM",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmedmechraoui/myLLM.git"
+  },
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
     "lint": "eslint .",
+    "tokenizer": "cd mini-services/tokenizer-service && python3 index.py",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

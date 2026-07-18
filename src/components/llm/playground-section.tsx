@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Brain, Eraser, Send, Sparkles, Square, Terminal, Wrench, Search } from "lucide-react";
+import { ArrowLeft, Brain, Eraser, Send, Sparkles, Square, Terminal, Wrench, Search } from "lucide-react";
 import { Section, SectionHead } from "./section";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -146,7 +146,14 @@ export function PlaygroundSection() {
   };
 
   return (
-    <Section id="playground">
+    <Section id="playground" className="pt-10 sm:pt-14">
+      <a
+        href="/"
+        className="mb-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        back to overview
+      </a>
       <SectionHead
         eyebrow="live playground"
         title={

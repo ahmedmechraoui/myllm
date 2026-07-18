@@ -49,11 +49,11 @@ export function OverviewSection() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
-              href="#playground"
+              href="/chat"
               className="group inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:glow-cyan"
             >
               <Terminal className="h-4 w-4" />
-              Try the playground
+              Open the chat
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a

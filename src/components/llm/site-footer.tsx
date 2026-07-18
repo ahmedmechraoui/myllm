@@ -1,4 +1,4 @@
-import { Cpu, Heart } from "lucide-react";
+import { Github, Heart, Twitter } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -6,15 +6,24 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-gradient-to-br from-primary/30 to-accent/30 ring-1 ring-primary/40">
-              <Cpu className="h-4 w-4 text-primary" />
+            <span className="h-8 w-8 overflow-hidden rounded-md ring-1 ring-primary/40">
+              <img src="/brand/logo.png" alt="myLLM logo" className="h-full w-full object-cover" />
             </span>
             <div className="leading-tight">
               <p className="font-mono text-sm font-semibold">
                 myLLM<span className="text-primary">.lab</span>
               </p>
               <p className="text-[11px] text-muted-foreground">
-                An open-source, from-scratch small LLM ecosystem. MIT licensed.
+                An open-source, from-scratch small LLM ecosystem by{" "}
+                <a
+                  href="https://github.com/ahmedmechraoui"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-foreground/80 underline-offset-2 hover:text-primary hover:underline"
+                >
+                  Ahmed Mechraoui
+                </a>
+                . MIT licensed.
               </p>
             </div>
           </div>
@@ -47,6 +56,41 @@ export function SiteFooter() {
               myllm/{m}
             </span>
           ))}
+        </div>
+
+        <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4 text-[11px] text-muted-foreground">
+          <span>
+            © {new Date().getFullYear()} Ahmed Mechraoui. Released under the{" "}
+            <a
+              href="https://github.com/ahmedmechraoui/myLLM/blob/main/LICENSE"
+              target="_blank"
+              rel="noreferrer"
+              className="text-foreground/80 underline-offset-2 hover:text-primary hover:underline"
+            >
+              MIT License
+            </a>
+            .
+          </span>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/ahmedmechraoui/myLLM"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-primary"
+              aria-label="GitHub"
+            >
+              <Github className="h-3.5 w-3.5" /> GitHub
+            </a>
+            <a
+              href="https://github.com/ahmedmechraoui"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-primary"
+              aria-label="Author"
+            >
+              <Twitter className="h-3.5 w-3.5" /> @ahmedmechraoui
+            </a>
+          </div>
         </div>
       </div>
     </footer>
