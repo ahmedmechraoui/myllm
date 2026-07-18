@@ -7,6 +7,7 @@ const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "architecture", label: "Architecture" },
   { id: "configs", label: "Configs" },
+  { id: "tokenizer", label: "Tokenizer" },
   { id: "playground", label: "Playground" },
   { id: "training", label: "Training" },
   { id: "code", label: "Code" },
